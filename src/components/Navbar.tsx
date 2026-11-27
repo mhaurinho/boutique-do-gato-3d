@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Menu, MessageCircle, Search, ShoppingBag, Sparkles, X } from 'lucide-react';
 import { BRAND_INFO } from '../data/products';
+import { AmbientAudioPlayer } from './AmbientAudioPlayer';
 
 interface NavbarProps {
   cartCount: number;
@@ -54,8 +55,8 @@ export const Navbar: React.FC<NavbarProps> = ({
           }`}
         >
           {/* Logo */}
-          <a href="#topo" className="group flex items-center gap-3">
-            <div className="relative h-10 w-10 overflow-hidden rounded-full border border-[#F98121]/50 bg-[#F4E6CE] shadow-[0_0_20px_rgba(249,129,33,0.3)] transition-transform duration-300 group-hover:scale-105">
+          <a href="#topo" className="group flex shrink-0 items-center gap-2.5">
+            <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full border border-[#F98121]/50 bg-[#F4E6CE] shadow-[0_0_20px_rgba(249,129,33,0.3)] transition-transform duration-300 group-hover:scale-105">
               <img
                 src={BRAND_INFO.logoSealUrl}
                 alt="Boutique do Gato"
@@ -65,23 +66,23 @@ export const Navbar: React.FC<NavbarProps> = ({
                 }}
               />
             </div>
-            <div className="leading-tight">
-              <span className="block font-display text-lg font-bold tracking-tight text-white">
+            <div className="whitespace-nowrap leading-tight">
+              <span className="block font-display text-base font-bold tracking-tight text-white sm:text-lg">
                 Boutique <span className="text-[#F98121]">do Gato</span>
               </span>
-              <span className="block text-[10px] font-semibold uppercase tracking-[0.22em] text-[#17B9CC]">
+              <span className="block text-[9.5px] font-semibold uppercase tracking-[0.18em] text-[#17B9CC]">
                 Desde 2012 • 3D Atelier
               </span>
             </div>
           </a>
 
           {/* Desktop Navigation */}
-          <nav className="hidden items-center gap-1 lg:flex">
+          <nav className="hidden items-center gap-0.5 lg:flex">
             {navLinks.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
-                className="rounded-full px-4 py-2 text-sm font-medium text-white/80 transition-colors hover:bg-white/10 hover:text-white"
+                className="whitespace-nowrap rounded-full px-3 py-2 text-[13px] font-medium text-white/80 transition-colors hover:bg-white/10 hover:text-white"
               >
                 {item.label}
               </a>
@@ -127,6 +128,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                 )}
               </div>
             </form>
+
+            {/* Ambient Lounge Audio Control */}
+            <AmbientAudioPlayer />
 
             {/* WhatsApp Concierge Pill */}
             <a

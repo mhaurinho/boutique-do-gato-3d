@@ -6,23 +6,26 @@ import {
   Box,
   CreditCard,
   Heart,
+  Move3d,
   ShieldCheck,
   Sparkles,
   Truck,
 } from 'lucide-react';
-import { HeroCatScene } from './three/HeroCatScene';
+import { CatFinishTheme, HeroCatScene } from './three/HeroCatScene';
 import { WebGLErrorBoundary } from './WebGLErrorBoundary';
 import { BRAND_INFO } from '../data/products';
+import { boutiqueAudio } from '../audio/BoutiqueAudioEngine';
 
 export const HeroSection: React.FC = () => {
-  const [coatTheme, setCoatTheme] = useState<'onyx' | 'porcelain' | 'amber'>('onyx');
+  const [finishTheme, setFinishTheme] = useState<CatFinishTheme>('natural');
   const [purrCount, setPurrCount] = useState(0);
   const [purrToast, setPurrToast] = useState(false);
 
   const triggerPurr = () => {
     setPurrCount((c) => c + 1);
     setPurrToast(true);
-    window.setTimeout(() => setPurrToast(false), 1800);
+    boutiqueAudio.playPurr();
+    window.setTimeout(() => setPurrToast(false), 1900);
   };
 
   return (
@@ -30,25 +33,25 @@ export const HeroSection: React.FC = () => {
       id="topo"
       className="relative flex min-h-screen w-full flex-col justify-between overflow-hidden bg-[#090C10] pt-24"
     >
-      {/* Full-bleed Interactive 3D WebGL Canvas */}
+      {/* Full-bleed Interactive 3D WebGL Canvas (Blender GLB + Postprocessing) */}
       <div className="absolute inset-0 z-0">
         <WebGLErrorBoundary>
-          <HeroCatScene coatTheme={coatTheme} purrCount={purrCount} onPet={triggerPurr} />
+          <HeroCatScene finishTheme={finishTheme} purrCount={purrCount} onPet={triggerPurr} />
         </WebGLErrorBoundary>
       </div>
 
-      {/* Subtle directional gradient so typography is ultra-crisp on left */}
-      <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-r from-[#090C10]/92 via-[#090C10]/50 to-transparent lg:via-[#090C10]/25" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-44 bg-gradient-to-t from-[#090C10] via-[#090C10]/65 to-transparent" />
+      {/* Left readability gradient (keeps right 3D stage luminous & unobstructed) */}
+      <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-r from-[#090C10]/94 via-[#090C10]/55 to-transparent lg:via-[#090C10]/20" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-36 bg-gradient-to-t from-[#090C10] via-[#090C10]/55 to-transparent" />
 
       {/* Main Content Grid */}
-      <div className="relative z-20 mx-auto grid w-full max-w-7xl flex-1 grid-cols-1 items-center gap-8 px-4 py-6 sm:px-6 lg:grid-cols-12 lg:px-8">
+      <div className="pointer-events-none relative z-20 mx-auto grid w-full max-w-7xl flex-1 grid-cols-1 items-center gap-8 px-4 py-6 sm:px-6 lg:grid-cols-12 lg:px-8">
         {/* Left Editorial Column */}
         <motion.div
           initial={{ opacity: 0, y: 28 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-          className="space-y-6 lg:col-span-6"
+          className="pointer-events-auto space-y-6 lg:col-span-6"
         >
           {/* Heritage Pill */}
           <div className="inline-flex items-center gap-2.5 rounded-full border border-[#F98121]/35 bg-[#F98121]/10 px-4 py-1.5 backdrop-blur-md">
@@ -65,11 +68,11 @@ export const HeroSection: React.FC = () => {
           </h1>
 
           {/* Copy */}
-          <p className="max-w-xl text-base leading-relaxed text-white/75 sm:text-lg">
+          <p className="max-w-xl text-base leading-relaxed text-white/78 sm:text-lg">
             Não vendemos apenas produtos — entregamos{' '}
             <strong className="font-semibold text-white">wellness felino</strong>, curadoria
             internacional de 12 feiras mundiais e atendimento{' '}
-            <span className="text-[#17B9CC] font-semibold">Concierge Commerce</span> testado na pele
+            <span className="font-semibold text-[#17B9CC]">Concierge Commerce</span> testado na pele
             (e nos pelos) dos nossos próprios gatos.
           </p>
 
@@ -93,7 +96,7 @@ export const HeroSection: React.FC = () => {
           </div>
 
           {/* Quick Trust Stats */}
-          <div className="flex flex-wrap items-center gap-6 pt-3 text-xs text-white/70">
+          <div className="flex flex-wrap items-center gap-6 pt-2 text-xs text-white/70">
             <div className="flex items-center gap-2">
               <div className="flex text-[#F98121]">★★★★★</div>
               <span>
@@ -107,86 +110,75 @@ export const HeroSection: React.FC = () => {
           </div>
         </motion.div>
 
-        {/* Right Column: Interactive 3D Cat HUD Controls */}
-        <div className="pointer-events-none flex min-h-[210px] flex-col items-end justify-end lg:col-span-6 lg:min-h-[430px]">
+        {/* Right Column: Unobstructed 3D Cat Stage + Compact Dock Bar at bottom */}
+        <div className="pointer-events-none flex min-h-[250px] flex-col items-end justify-end lg:col-span-6 lg:min-h-[470px]">
           {/* Floating Purr Reaction Bubble */}
           {purrToast && (
             <motion.div
               initial={{ opacity: 0, y: 12, scale: 0.9 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0 }}
-              className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#F98121]/50 bg-[#F98121]/20 px-4 py-1.5 text-xs font-bold text-[#FFD5AE] backdrop-blur-md"
+              className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#F98121]/50 bg-[#090C10]/80 px-4 py-1.5 text-xs font-bold text-[#FFD5AE] backdrop-blur-md"
             >
               <Sparkles className="h-3.5 w-3.5 text-[#F98121]" />
               <span>Prrrrr... Ronronando de felicidade! ({purrCount})</span>
             </motion.div>
           )}
 
-          {/* Interactive 3D Controller Panel */}
+          {/* Sleek Single-Line Interactive Dock (never covers the cat!) */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.35, duration: 0.7 }}
-            className="pointer-events-auto glass-dark w-full max-w-sm rounded-[25px] p-4 shadow-2xl"
+            className="pointer-events-auto flex flex-wrap items-center justify-end gap-2 rounded-full border border-white/12 bg-[#0B1018]/75 px-3 py-2 shadow-2xl backdrop-blur-xl"
           >
-            <div className="mb-3 flex items-center justify-between">
-              <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#17B9CC]">
-                  Escultura WebGL Interativa
-                </p>
-                <p className="text-xs text-white/65">
-                  Mova o cursor: ele te observa • Clique para acariciar
-                </p>
-              </div>
-              <span className="rounded-full bg-white/10 px-2.5 py-1 text-[10px] font-bold text-white/80">
-                60 FPS
-              </span>
+            <span className="hidden items-center gap-1.5 pl-2 pr-1 text-[11px] font-medium text-white/60 sm:inline-flex">
+              <Move3d className="h-3.5 w-3.5 text-[#17B9CC]" />
+              <span>Arraste ou clique</span>
+            </span>
+
+            {/* Studio Finish Switcher */}
+            <div className="flex items-center gap-1 rounded-full bg-black/45 p-1">
+              {(
+                [
+                  { id: 'natural', label: 'Realista', swatch: '#D6A678' },
+                  { id: 'onyx', label: 'Ônix', swatch: '#1E242E' },
+                  { id: 'gold', label: 'Ouro', swatch: '#E59A4B' },
+                ] as const
+              ).map((item) => (
+                <button
+                  key={item.id}
+                  onClick={() => setFinishTheme(item.id)}
+                  className={`flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold transition-all ${
+                    finishTheme === item.id
+                      ? 'bg-white/15 text-white shadow'
+                      : 'text-white/55 hover:text-white'
+                  }`}
+                >
+                  <span
+                    className="h-2 w-2 rounded-full border border-white/40"
+                    style={{ backgroundColor: item.swatch }}
+                  />
+                  {item.label}
+                </button>
+              ))}
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              {/* Coat Switcher */}
-              <div className="flex items-center gap-1.5 rounded-full bg-black/40 p-1">
-                {(
-                  [
-                    { id: 'onyx', label: 'Ônix', swatch: '#1E242E' },
-                    { id: 'porcelain', label: 'Porcelana', swatch: '#F3EEE6' },
-                    { id: 'amber', label: 'Âmbar', swatch: '#D9752B' },
-                  ] as const
-                ).map((item) => (
-                  <button
-                    key={item.id}
-                    onClick={() => setCoatTheme(item.id)}
-                    className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-semibold transition-all ${
-                      coatTheme === item.id
-                        ? 'bg-white/15 text-white shadow'
-                        : 'text-white/55 hover:text-white'
-                    }`}
-                  >
-                    <span
-                      className="h-2.5 w-2.5 rounded-full border border-white/40"
-                      style={{ backgroundColor: item.swatch }}
-                    />
-                    {item.label}
-                  </button>
-                ))}
-              </div>
-
-              {/* Pet the Cat CTA */}
-              <button
-                onClick={triggerPurr}
-                className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#F98121] to-[#E56A0D] px-3.5 py-2 text-xs font-bold text-white shadow-lg transition-transform hover:scale-105 active:scale-95"
-              >
-                <Heart className="h-3.5 w-3.5 fill-white" />
-                <span>Carinho</span>
-              </button>
-            </div>
+            {/* Pet + Purr Audio CTA */}
+            <button
+              onClick={triggerPurr}
+              className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#F98121] to-[#E56A0D] px-3.5 py-1.5 text-[11px] font-extrabold text-white shadow-lg transition-transform hover:scale-105 active:scale-95"
+            >
+              <Heart className="h-3.5 w-3.5 fill-white" />
+              <span>Carinho</span>
+            </button>
           </motion.div>
         </div>
       </div>
 
       {/* Bottom Benefits Bar (Real Boutique do Gato Pillars) */}
-      <div className="relative z-20 border-t border-white/10 bg-[#090C10]/85 backdrop-blur-xl">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-4 px-4 py-5 sm:px-6 lg:grid-cols-4 lg:px-8">
+      <div className="relative z-20 border-t border-white/10 bg-[#090C10]/88 backdrop-blur-xl">
+        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-4 px-4 py-4 sm:px-6 lg:grid-cols-4 lg:px-8">
           {[
             {
               icon: Truck,
