@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Menu, MessageCircle, Search, ShoppingBag, Sparkles, X } from 'lucide-react';
+import { LayoutGrid, Menu, MessageCircle, Search, ShoppingBag, Sparkles, X } from 'lucide-react';
 import { BRAND_INFO } from '../data/products';
 import { AmbientAudioPlayer } from './AmbientAudioPlayer';
 
@@ -8,6 +8,8 @@ interface NavbarProps {
   searchQuery: string;
   onSearchChange: (q: string) => void;
   onOpenCart: () => void;
+  onOpenCentral: () => void;
+  onOpenUniverse: () => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -15,6 +17,8 @@ export const Navbar: React.FC<NavbarProps> = ({
   searchQuery,
   onSearchChange,
   onOpenCart,
+  onOpenCentral,
+  onOpenUniverse,
 }) => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -27,6 +31,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   }, []);
 
   const navLinks = [
+    { label: 'LitterWatch AI', href: '#litterwatch', badge: 'NOVO' },
     { label: 'Showroom 3D', href: '#showroom-3d' },
     { label: 'Black Week', href: '#black-week' },
     { label: 'Catálogo', href: '#catalogo' },
@@ -54,8 +59,13 @@ export const Navbar: React.FC<NavbarProps> = ({
               : 'bg-[#090C10]/45 backdrop-blur-md border border-white/10'
           }`}
         >
-          {/* Logo */}
-          <a href="#topo" className="group flex shrink-0 items-center gap-2.5">
+          {/* Logo (Click returns to Quantum Universe Portal!) */}
+          <button
+            type="button"
+            onClick={onOpenUniverse}
+            title="Voltar ao Portal Quântico (Logo Borracha 3D)"
+            className="group flex shrink-0 items-center gap-2.5 text-left"
+          >
             <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full border border-[#F98121]/50 bg-[#F4E6CE] shadow-[0_0_20px_rgba(249,129,33,0.3)] transition-transform duration-300 group-hover:scale-105">
               <img
                 src={BRAND_INFO.logoSealUrl}
@@ -71,10 +81,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                 Boutique <span className="text-[#F98121]">do Gato</span>
               </span>
               <span className="block text-[9.5px] font-semibold uppercase tracking-[0.18em] text-[#17B9CC]">
-                Desde 2012 • 3D Atelier
+                Universo Quântico • 3D
               </span>
             </div>
-          </a>
+          </button>
 
           {/* Desktop Navigation */}
           <nav className="hidden items-center gap-0.5 lg:flex">
@@ -82,9 +92,14 @@ export const Navbar: React.FC<NavbarProps> = ({
               <a
                 key={item.href}
                 href={item.href}
-                className="whitespace-nowrap rounded-full px-3 py-2 text-[13px] font-medium text-white/80 transition-colors hover:bg-white/10 hover:text-white"
+                className="inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-2 text-[12.5px] font-medium text-white/80 transition-colors hover:bg-white/10 hover:text-white"
               >
-                {item.label}
+                <span>{item.label}</span>
+                {'badge' in item && item.badge && (
+                  <span className="rounded-full bg-[#17B9CC]/25 px-1.5 py-0.5 text-[9px] font-extrabold uppercase tracking-wider text-[#5EEAD4]">
+                    {item.badge}
+                  </span>
+                )}
               </a>
             ))}
           </nav>
@@ -132,12 +147,21 @@ export const Navbar: React.FC<NavbarProps> = ({
             {/* Ambient Lounge Audio Control */}
             <AmbientAudioPlayer />
 
+            {/* Open Super-App Central do Gato */}
+            <button
+              onClick={onOpenCentral}
+              className="hidden sm:inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#17B9CC]/60 bg-[#0899AA]/20 px-3 py-2 text-xs font-extrabold text-[#5EEAD4] shadow-[0_0_20px_rgba(23,185,204,0.2)] transition-all hover:bg-[#0899AA] hover:text-white"
+            >
+              <LayoutGrid className="h-3.5 w-3.5 shrink-0" />
+              <span>Central</span>
+            </button>
+
             {/* WhatsApp Concierge Pill */}
             <a
               href={`https://api.whatsapp.com/send?l=pt&phone=${BRAND_INFO.whatsappNumber}&text=Ol%C3%A1!%20Vim%20pela%20nova%20experi%C3%AAncia%203D%20da%20Boutique%20do%20Gato%20e%20gostaria%20de%20ajuda%20do%20Concierge%20Felino.`}
               target="_blank"
               rel="noreferrer"
-              className="hidden sm:inline-flex items-center gap-2 rounded-full border border-[#0899AA]/50 bg-[#0899AA]/15 px-3.5 py-2 text-xs font-semibold text-[#5EEAD4] transition-all hover:bg-[#0899AA] hover:text-white"
+              className="hidden 2xl:inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-[#0899AA]/50 bg-[#0899AA]/15 px-3.5 py-2 text-xs font-semibold text-[#5EEAD4] transition-all hover:bg-[#0899AA] hover:text-white"
             >
               <MessageCircle className="h-3.5 w-3.5" />
               <span>Concierge</span>
@@ -180,6 +204,19 @@ export const Navbar: React.FC<NavbarProps> = ({
               />
             </div>
             <div className="flex flex-col gap-1">
+              <button
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  onOpenCentral();
+                }}
+                className="mb-2 flex items-center justify-between rounded-2xl border border-[#17B9CC]/50 bg-[#0899AA]/20 px-4 py-3 text-sm font-extrabold text-[#5EEAD4]"
+              >
+                <span className="flex items-center gap-2">
+                  <LayoutGrid className="h-4 w-4" />
+                  <span>Abrir Central do Gato (App)</span>
+                </span>
+                <Sparkles className="h-3.5 w-3.5 text-[#F98121]" />
+              </button>
               {navLinks.map((item) => (
                 <a
                   key={item.href}

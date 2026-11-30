@@ -400,6 +400,152 @@ function LitterBoxModel({ accentColor }: { accentColor: string }) {
   );
 }
 
+/* ============================================================================
+   9. LITTERWATCH APP + HOME WI-FI CAMERA 3D MODEL (Tapo/Intelbras + App + ROI)
+============================================================================ */
+function LitterWatchKitModel({ accentColor }: { accentColor: string }) {
+  const camHeadRef = useRef<THREE.Group>(null);
+  const roiFrameRef = useRef<THREE.Group>(null);
+  const wifiArc1Ref = useRef<THREE.Mesh>(null);
+  const wifiArc2Ref = useRef<THREE.Mesh>(null);
+
+  useFrame((state) => {
+    const t = state.clock.elapsedTime;
+    if (camHeadRef.current) {
+      camHeadRef.current.rotation.y = Math.sin(t * 0.9) * 0.18;
+    }
+    if (roiFrameRef.current) {
+      roiFrameRef.current.position.y = -0.02 + Math.sin(t * 2.2) * 0.05;
+    }
+    if (wifiArc1Ref.current) {
+      const m = wifiArc1Ref.current.material as THREE.MeshBasicMaterial;
+      m.opacity = 0.25 + Math.abs(Math.sin(t * 2.4)) * 0.6;
+    }
+    if (wifiArc2Ref.current) {
+      const m = wifiArc2Ref.current.material as THREE.MeshBasicMaterial;
+      m.opacity = 0.25 + Math.abs(Math.sin(t * 2.4 - 0.8)) * 0.6;
+    }
+  });
+
+  return (
+    <group position={[0, -0.18, 0]} rotation={[0.14, -0.42, 0]} scale={0.96}>
+      {/* Modern Open Litter Box with Cat's Best Bed */}
+      <group position={[-0.25, -0.35, 0.12]}>
+        <mesh castShadow receiveShadow>
+          <boxGeometry args={[1.62, 0.44, 1.22]} />
+          <meshPhysicalMaterial color="#334155" roughness={0.32} clearcoat={0.55} />
+        </mesh>
+        {/* Inner Cat's Best organic litter */}
+        <mesh position={[0, 0.16, 0]}>
+          <boxGeometry args={[1.48, 0.14, 1.08]} />
+          <meshStandardMaterial color="#C8AE86" roughness={0.95} />
+        </mesh>
+        {/* Illuminated Interactive ROI Box Frame (YOLO + Supervision) */}
+        <group ref={roiFrameRef} position={[0, 0.26, 0]}>
+          <mesh position={[0, 0.08, 0.56]}>
+            <boxGeometry args={[1.56, 0.024, 0.024]} />
+            <meshBasicMaterial color={accentColor} />
+          </mesh>
+          <mesh position={[0, 0.08, -0.56]}>
+            <boxGeometry args={[1.56, 0.024, 0.024]} />
+            <meshBasicMaterial color={accentColor} />
+          </mesh>
+          <mesh position={[-0.78, 0.08, 0]}>
+            <boxGeometry args={[0.024, 0.024, 1.12]} />
+            <meshBasicMaterial color={accentColor} />
+          </mesh>
+          <mesh position={[0.78, 0.08, 0]}>
+            <boxGeometry args={[0.024, 0.024, 1.12]} />
+            <meshBasicMaterial color={accentColor} />
+          </mesh>
+          {/* Translucent ROI zone fill */}
+          <mesh position={[0, 0.06, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+            <planeGeometry args={[1.52, 1.08]} />
+            <meshBasicMaterial color={accentColor} transparent opacity={0.14} side={THREE.DoubleSide} />
+          </mesh>
+        </group>
+      </group>
+
+      {/* Compact Home Wi-Fi Dome Camera (TP-Link Tapo / Intelbras style) */}
+      <group position={[0.88, 0.44, -0.35]} rotation={[0.25, -0.78, 0]}>
+        {/* White sleek shelf pedestal */}
+        <mesh position={[0, -0.34, 0]} castShadow>
+          <cylinderGeometry args={[0.32, 0.36, 0.14, 36]} />
+          <meshPhysicalMaterial color="#F8FAFC" roughness={0.18} clearcoat={0.85} />
+        </mesh>
+        {/* Neck stem */}
+        <mesh position={[0, -0.18, 0]}>
+          <cylinderGeometry args={[0.18, 0.24, 0.22, 32]} />
+          <meshPhysicalMaterial color="#E2E8F0" roughness={0.22} clearcoat={0.7} />
+        </mesh>
+        {/* Pan-Tilt Camera Sphere Head */}
+        <group ref={camHeadRef} position={[0, 0.08, 0]}>
+          <mesh castShadow>
+            <sphereGeometry args={[0.34, 36, 36]} />
+            <meshPhysicalMaterial color="#FFFFFF" roughness={0.14} clearcoat={0.95} />
+          </mesh>
+          {/* Dark optical visor */}
+          <mesh position={[0, 0.02, 0.27]}>
+            <cylinderGeometry args={[0.19, 0.19, 0.1, 32]} />
+            <meshPhysicalMaterial color="#090C10" roughness={0.1} metalness={0.5} clearcoat={1} />
+          </mesh>
+          {/* Lens eye */}
+          <mesh position={[0, 0.02, 0.325]} rotation={[Math.PI / 2, 0, 0]}>
+            <cylinderGeometry args={[0.095, 0.095, 0.02, 32]} />
+            <meshPhysicalMaterial color="#17B9CC" roughness={0.05} metalness={0.3} clearcoat={1} />
+          </mesh>
+          {/* Status LED */}
+          <mesh position={[0.11, 0.14, 0.29]}>
+            <sphereGeometry args={[0.022, 16, 16]} />
+            <meshStandardMaterial color="#10B981" emissive="#10B981" emissiveIntensity={2.2} />
+          </mesh>
+        </group>
+
+        {/* Subtle RTSP Vision Cone */}
+        <mesh position={[0, -0.38, 0.85]} rotation={[-1.08, 0, 0]}>
+          <coneGeometry args={[0.62, 1.5, 32, 1, true]} />
+          <meshBasicMaterial color="#17B9CC" transparent opacity={0.12} side={THREE.DoubleSide} />
+        </mesh>
+
+        {/* Pulsing Wi-Fi Waves */}
+        <mesh ref={wifiArc1Ref} position={[0, 0.56, 0]} rotation={[0, 0, Math.PI / 4]}>
+          <torusGeometry args={[0.24, 0.015, 10, 24, Math.PI / 2]} />
+          <meshBasicMaterial color="#F98121" transparent opacity={0.7} />
+        </mesh>
+        <mesh ref={wifiArc2Ref} position={[0, 0.64, 0]} rotation={[0, 0, Math.PI / 4]}>
+          <torusGeometry args={[0.38, 0.015, 10, 24, Math.PI / 2]} />
+          <meshBasicMaterial color="#17B9CC" transparent opacity={0.55} />
+        </mesh>
+      </group>
+
+      {/* Floating Smartphone Running LitterWatch App */}
+      <group position={[-1.08, 0.42, -0.25]} rotation={[0.08, 0.45, -0.06]}>
+        <mesh castShadow>
+          <boxGeometry args={[0.56, 1.06, 0.06]} />
+          <meshPhysicalMaterial color="#0F172A" roughness={0.2} metalness={0.75} clearcoat={0.9} />
+        </mesh>
+        {/* App Screen */}
+        <mesh position={[0, 0, 0.032]}>
+          <planeGeometry args={[0.48, 0.96]} />
+          <meshStandardMaterial color="#090C10" emissive="#0E2433" emissiveIntensity={0.9} />
+        </mesh>
+        {/* App Header Bar */}
+        <mesh position={[0, 0.34, 0.035]}>
+          <planeGeometry args={[0.4, 0.12]} />
+          <meshBasicMaterial color="#F98121" />
+        </mesh>
+        {/* Mini Live Bar Chart on Phone */}
+        {[-0.12, -0.04, 0.04, 0.12].map((x, idx) => (
+          <mesh key={idx} position={[x, -0.14 + idx * 0.035, 0.035]}>
+            <planeGeometry args={[0.05, 0.14 + idx * 0.07]} />
+            <meshBasicMaterial color={idx === 3 ? '#F98121' : '#17B9CC'} />
+          </mesh>
+        ))}
+      </group>
+    </group>
+  );
+}
+
 function ActiveProductMesh({ type, accentColor }: { type: Model3DType; accentColor: string }) {
   switch (type) {
     case 'banana':
@@ -418,6 +564,8 @@ function ActiveProductMesh({ type, accentColor }: { type: Model3DType; accentCol
       return <PuzzleBoardModel />;
     case 'litter':
       return <LitterBoxModel accentColor={accentColor} />;
+    case 'litterwatch':
+      return <LitterWatchKitModel accentColor={accentColor} />;
   }
 }
 

@@ -6,6 +6,7 @@ import {
   Box,
   CreditCard,
   Heart,
+  LayoutGrid,
   Move3d,
   ShieldCheck,
   Sparkles,
@@ -16,7 +17,11 @@ import { WebGLErrorBoundary } from './WebGLErrorBoundary';
 import { BRAND_INFO } from '../data/products';
 import { boutiqueAudio } from '../audio/BoutiqueAudioEngine';
 
-export const HeroSection: React.FC = () => {
+interface HeroSectionProps {
+  onOpenCentral: () => void;
+}
+
+export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenCentral }) => {
   const [finishTheme, setFinishTheme] = useState<CatFinishTheme>('natural');
   const [purrCount, setPurrCount] = useState(0);
   const [purrToast, setPurrToast] = useState(false);
@@ -86,12 +91,20 @@ export const HeroSection: React.FC = () => {
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </a>
 
+            <button
+              onClick={onOpenCentral}
+              className="inline-flex items-center gap-2.5 rounded-[25px] border border-[#17B9CC]/60 bg-[#0899AA]/20 px-6 py-4 text-sm font-bold text-[#5EEAD4] backdrop-blur-md transition-all duration-300 hover:bg-[#0899AA] hover:text-white hover:-translate-y-0.5"
+            >
+              <LayoutGrid className="h-4 w-4" />
+              <span>Central do Gato (App)</span>
+            </button>
+
             <a
               href="#showroom-3d"
-              className="inline-flex items-center gap-2.5 rounded-[25px] border border-[#0899AA]/55 bg-[#0899AA]/15 px-6 py-4 text-sm font-bold text-white backdrop-blur-md transition-all duration-300 hover:bg-[#0899AA]/35 hover:-translate-y-0.5"
+              className="inline-flex items-center gap-2.5 rounded-[25px] border border-white/20 bg-white/5 px-5 py-4 text-sm font-bold text-white backdrop-blur-md transition-all duration-300 hover:bg-white/15 hover:-translate-y-0.5"
             >
               <Box className="h-4 w-4 text-[#17B9CC]" />
-              <span>Showroom 3D 360°</span>
+              <span>Showroom 3D</span>
             </a>
           </div>
 

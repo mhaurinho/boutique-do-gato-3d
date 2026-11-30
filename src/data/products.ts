@@ -19,6 +19,7 @@ export const BRAND_INFO = {
 
 export const CATEGORIES: { id: CategoryId; label: string; shortDesc: string }[] = [
   { id: 'todos', label: 'Todos os Produtos', shortDesc: 'Curadoria completa' },
+  { id: 'tecnologia', label: 'LitterWatch AI', shortDesc: 'Visão Computacional & IoT' },
   { id: 'racao-umida', label: 'Ração Úmida', shortDesc: 'Tiki Cat® & Carnilove' },
   { id: 'petiscos', label: 'Petiscos Funcionais', shortDesc: 'Wanpy Creamy & QChefs' },
   { id: 'brinquedos', label: 'Brinquedos & Catnip', shortDesc: 'Yeowww & Nina Ottosson' },
@@ -29,6 +30,63 @@ export const CATEGORIES: { id: CategoryId; label: string; shortDesc: string }[] 
 ];
 
 export const PRODUCTS: Product[] = [
+  {
+    id: 'clube-cats-best-litterwatch',
+    name: "Clube Cat's Best + LitterWatch App Plus Grátis",
+    brand: 'Boutique Tech',
+    category: 'tecnologia',
+    categoryLabel: 'LitterWatch AI',
+    price: 95.0,
+    originalPrice: 124.9,
+    discountPercent: 24,
+    installments: 'Assinatura mensal sem fidelidade',
+    description:
+      'Receba a areia biodegradável alemã Cat’s Best Original 4,3 kg todo mês e ganhe acesso completo ao LitterWatch App Plus! Conecte qualquer câmera Wi-Fi caseira (Tapo, Intelbras, Xiaomi, Ezviz) ou um celular antigo para monitorar visitas, multi-gato e alertas no WhatsApp.',
+    highlights: [
+      'Funciona com sua câmera Wi-Fi (Tapo, Intelbras, Xiaomi) ou celular antigo',
+      'Areia Cat’s Best 4,3 kg + LitterWatch Plus incluso sem custo extra',
+      'Multi-gato (Re-ID), alertas no WhatsApp e relatório para o veterinário',
+    ],
+    image: `data:image/svg+xml;utf8,${encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#090C10"/><stop offset="100%" stop-color="#132233"/></linearGradient></defs><rect width="400" height="400" rx="32" fill="url(#bg)"/><rect x="82" y="198" width="166" height="90" rx="16" fill="#334155" stroke="#17B9CC" stroke-width="2.5" stroke-dasharray="7 5"/><rect x="96" y="212" width="138" height="36" rx="8" fill="#C8AE86" opacity="0.85"/><circle cx="294" cy="144" r="42" fill="#F8FAFC"/><circle cx="286" cy="144" r="18" fill="#090C10"/><circle cx="286" cy="144" r="8" fill="#17B9CC"/><circle cx="308" cy="124" r="4.5" fill="#10B981"/><rect x="272" y="184" width="44" height="16" rx="8" fill="#CBD5E1"/><polygon points="274,158 110,224 236,272" fill="#17B9CC" opacity="0.14"/><rect x="52" y="72" width="76" height="122" rx="14" fill="#0F172A" stroke="#F98121" stroke-width="2.5"/><rect x="64" y="90" width="52" height="14" rx="4" fill="#F98121"/><rect x="66" y="138" width="10" height="34" rx="3" fill="#17B9CC"/><rect x="82" y="128" width="10" height="44" rx="3" fill="#17B9CC"/><rect x="98" y="116" width="10" height="56" rx="3" fill="#F98121"/><text x="200" y="338" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="800" fill="#FFFFFF" letter-spacing="1.6">CLUBE CAT'S BEST + APP</text><text x="200" y="362" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#5EEAD4" letter-spacing="1.4">SUA CÂMERA CASEIRA • IA 1–2 FPS</text></svg>`
+    )}`,
+    accentColor: '#17B9CC',
+    badge: 'App Plus Grátis',
+    isNew: true,
+    model3D: 'litterwatch',
+    variants: ["Clube Cat's Best Original 4,3 kg", "Clube Cat's Best Smart Pellets"],
+    rating: 5.0,
+    reviewsCount: 42,
+    conciergeTags: ['xixi', 'idoso', 'hidratacao', 'monitoramento'],
+  },
+  {
+    id: 'litterwatch-app-plus',
+    name: 'LitterWatch App Plus — Assinatura Anual (12 meses)',
+    brand: 'Boutique Tech',
+    category: 'tecnologia',
+    categoryLabel: 'LitterWatch AI',
+    price: 238.8,
+    originalPrice: 358.8,
+    discountPercent: 33,
+    installments: '12x de R$ 19,90 sem juros',
+    description:
+      'Use o app LitterWatch com qualquer câmera Wi-Fi caseira (TP-Link Tapo, Intelbras iM3/iM4, Xiaomi, Ezviz/ONVIF) ou um celular antigo apontado para a caixa. Desenhe a zona da caixa em 10 segundos e tenha monitoramento multi-gato 24h com privacidade local.',
+    highlights: [
+      'Equivale a R$ 19,90/mês — zero hardware proprietário',
+      'Multi-gato (Re-ID), histórico 90 dias e alertas WhatsApp',
+      'Relatório veterinário em 1 clique + 5% OFF extra em areias',
+    ],
+    image: `data:image/svg+xml;utf8,${encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><defs><linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0B1017"/><stop offset="100%" stop-color="#172334"/></linearGradient></defs><rect width="400" height="400" rx="32" fill="url(#bg2)"/><rect x="128" y="64" width="144" height="232" rx="26" fill="#0F172A" stroke="#F98121" stroke-width="3"/><rect x="144" y="88" width="112" height="176" rx="14" fill="#090C10"/><rect x="156" y="102" width="88" height="58" rx="8" fill="#132233" stroke="#17B9CC" stroke-width="2" stroke-dasharray="5 4"/><circle cx="200" cy="131" r="14" fill="#F98121"/><rect x="160" y="182" width="16" height="52" rx="4" fill="#17B9CC"/><rect x="184" y="196" width="16" height="38" rx="4" fill="#17B9CC"/><rect x="208" y="172" width="16" height="62" rx="4" fill="#F98121"/><text x="200" y="338" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="800" fill="#FFFFFF" letter-spacing="1.8">LITTERWATCH APP PLUS</text><text x="200" y="362" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#FFA252" letter-spacing="1.4">TAPO • INTELBRAS • XIAOMI • CELULAR</text></svg>`
+    )}`,
+    accentColor: '#F98121',
+    badge: 'R$ 19,90/mês',
+    isNew: true,
+    model3D: 'litterwatch',
+    rating: 4.9,
+    reviewsCount: 31,
+    conciergeTags: ['xixi', 'idoso', 'monitoramento'],
+  },
   {
     id: 'banana-yeowww',
     name: 'Banana Yeowww! Catnip Orgânico',
@@ -418,6 +476,16 @@ export const PRODUCTS: Product[] = [
 ];
 
 export const CONCIERGE_PROFILES: ConciergeProfile[] = [
+  {
+    id: 'monitoramento',
+    title: 'Saúde urinária & app na câmera',
+    subtitle: 'LitterWatch App + sua câmera Wi-Fi caseira',
+    emoji: '📱',
+    color: '#17B9CC',
+    advice:
+      'Mudanças sutis na frequência ou duração das visitas à caixa são os primeiros sinais comportamentais de desconforto urinário. O LitterWatch usa a câmera Wi-Fi que você já tem em casa (ou um celular antigo) para acompanhar cada visita com privacidade local.',
+    productIds: ['clube-cats-best-litterwatch', 'fonte-aqua-porcelain', 'banheiro-fechado-stefanplast'],
+  },
   {
     id: 'xixi',
     title: 'Xixi fora da caixa?',

@@ -7,6 +7,9 @@ import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { BlackWeekBanner } from './components/BlackWeekBanner';
 import { Showroom3DSection } from './components/Showroom3DSection';
+import { LitterWatchSection } from './components/LitterWatchSection';
+import { CatCentralHub, CentralModule } from './components/CatCentralHub';
+import { QuantumUniverseIntro, UniverseDestination } from './components/QuantumUniverseIntro';
 import { CatalogSection } from './components/CatalogSection';
 import { ConciergeSection } from './components/ConciergeSection';
 import { AboutAndReviewsSection } from './components/AboutAndReviewsSection';
@@ -15,6 +18,17 @@ import { CartDrawer } from './components/CartDrawer';
 import { Footer } from './components/Footer';
 
 export function App() {
+  const [viewMode, setViewMode] = useState<'universe' | 'store' | 'central'>(() => {
+    if (typeof window !== 'undefined') {
+      const h = window.location.hash;
+      if (h === '#central') return 'central';
+      if (h === '#loja' || h === '#litterwatch' || h === '#showroom-3d' || h === '#catalogo') {
+        return 'store';
+      }
+    }
+    return 'universe';
+  });
+  const [centralModule, setCentralModule] = useState<CentralModule>('overview');
   const [searchQuery, setSearchQuery] = useState('');
   const [cartOpen, setCartOpen] = useState(false);
   const [modalProduct, setModalProduct] = useState<Product | null>(null);
@@ -111,6 +125,7 @@ export function App() {
 
   const featured3DProducts = useMemo(() => {
     const ids = [
+      'clube-cats-best-litterwatch',
       'banana-yeowww',
       'tiki-cat-grill-atum-caranguejo',
       'arranhador-poste-104',
@@ -127,50 +142,109 @@ export function App() {
 
   const totalCartCount = cart.reduce((acc, item) => acc + item.quantity, 0);
 
+  const openCentral = (mod: CentralModule = 'overview') => {
+    setCentralModule(mod);
+    setViewMode('central');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const openStore = () => {
+    setViewMode('store');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const openUniverse = () => {
+    setViewMode('universe');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleEnterDimension = (dest: UniverseDestination) => {
+    switch (dest) {
+      case 'store':
+        openStore();
+        break;
+      case 'central-overview':
+        openCentral('overview');
+        break;
+      case 'central-cameras':
+        openCentral('cameras');
+        break;
+      case 'central-gigi':
+        openCentral('gigi');
+        break;
+    }
+  };
+
   return (
     <div className="min-h-screen bg-[#090C10] text-white">
-      <Navbar
-        cartCount={totalCartCount}
-        searchQuery={searchQuery}
-        onSearchChange={setSearchQuery}
-        onOpenCart={() => setCartOpen(true)}
-      />
-
-      <main>
-        <HeroSection />
-
-        <BlackWeekBanner
+      {viewMode === 'universe' ? (
+        <QuantumUniverseIntro onEnterDimension={handleEnterDimension} />
+      ) : viewMode === 'central' ? (
+        <CatCentralHub
           products={PRODUCTS}
-          onAddToCart={(p) => addToCart(p)}
-          onSelectProduct={(p) => setModalProduct(p)}
-        />
-
-        <Showroom3DSection
-          featuredProducts={featured3DProducts}
-          activeProduct={active3DProduct}
-          onSelectActive={(p) => setActive3DProduct(p)}
-          onAddToCart={(p) => addToCart(p)}
-        />
-
-        <CatalogSection
-          products={PRODUCTS}
-          searchQuery={searchQuery}
-          onClearSearch={() => setSearchQuery('')}
-          onAddToCart={(p) => addToCart(p)}
-          onInspect3D={handleInspect3D}
-          onOpenModal={(p) => setModalProduct(p)}
-        />
-
-        <ConciergeSection
-          products={PRODUCTS}
+          cartCount={totalCartCount}
+          initialModule={centralModule}
+          onOpenCart={() => setCartOpen(true)}
+          onAddToCart={addToCart}
           onAddKit={addKitToCart}
-          onAddSingle={(p) => addToCart(p)}
+          onOpenProductModal={(p) => setModalProduct(p)}
+          onBackToStore={openStore}
+          onOpenUniverse={openUniverse}
         />
+      ) : (
+        <>
+          <Navbar
+            cartCount={totalCartCount}
+            searchQuery={searchQuery}
+            onSearchChange={setSearchQuery}
+            onOpenCart={() => setCartOpen(true)}
+            onOpenCentral={() => openCentral('overview')}
+            onOpenUniverse={openUniverse}
+          />
 
-        <AboutAndReviewsSection />
-      </main>
+          <main>
+            <HeroSection onOpenCentral={() => openCentral('overview')} />
 
-      <Footer />
+            <BlackWeekBanner
+              products={PRODUCTS}
+              onAddToCart={(p) => addToCart(p)}
+              onSelectProduct={(p) => setModalProduct(p)}
+            />
+
+            <Showroom3DSection
+              featuredProducts={featured3DProducts}
+              activeProduct={active3DProduct}
+              onSelectActive={(p) => setActive3DProduct(p)}
+              onAddToCart={(p) => addToCart(p)}
+            />
+
+            <LitterWatchSection
+              products={PRODUCTS}
+              onAddToCart={addToCart}
+              onAddKit={addKitToCart}
+            />
+
+            <CatalogSection
+              products={PRODUCTS}
+              searchQuery={searchQuery}
+              onClearSearch={() => setSearchQuery('')}
+              onAddToCart={(p) => addToCart(p)}
+              onInspect3D={handleInspect3D}
+              onOpenModal={(p) => setModalProduct(p)}
+            />
+
+            <ConciergeSection
+              products={PRODUCTS}
+              onAddKit={addKitToCart}
+              onAddSingle={(p) => addToCart(p)}
+            />
+
+            <AboutAndReviewsSection />
+          </main>
+
+          <Footer />
+        </>
+      )}
 
       <ProductModal
         product={modalProduct}

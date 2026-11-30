@@ -1,5 +1,6 @@
 export type CategoryId =
   | 'todos'
+  | 'tecnologia'
   | 'racao-umida'
   | 'petiscos'
   | 'brinquedos'
@@ -16,7 +17,8 @@ export type Model3DType =
   | 'spray'
   | 'pouch'
   | 'puzzle'
-  | 'litter';
+  | 'litter'
+  | 'litterwatch';
 
 export interface Product {
   id: string;
