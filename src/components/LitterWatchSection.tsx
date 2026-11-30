@@ -246,7 +246,7 @@ export const LitterWatchSection: React.FC<LitterWatchSectionProps> = ({
   const [litterVisitsCount, setLitterVisitsCount] = useState(44);
   const litterThreshold = 50;
 
-  const [fsmStage, setFsmStage] = useState<FsmStage>('AGUARDANDO');
+  const [fsmStage, setFsmStage] = useState<FsmStage>('CONFIRMANDO_ENTRADA_1_2');
   const [isSimulating, setIsSimulating] = useState(false);
   const [liveConfidence, setLiveConfidence] = useState(0);
   const [ignoredNoiseCount, setIgnoredNoiseCount] = useState(1);
@@ -797,21 +797,21 @@ export const LitterWatchSection: React.FC<LitterWatchSectionProps> = ({
                   <div className="flex flex-wrap items-center gap-1.5">
                     <button
                       onClick={() => setStageView('blender')}
-                      className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-bold transition-all ${
+                      className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1.5 text-[11px] font-bold transition-all ${
                         stageView === 'blender'
                           ? 'bg-[#F98121] text-white shadow-[0_6px_18px_rgba(249,129,33,0.35)]'
                           : 'bg-white/5 text-white/70 hover:text-white'
                       }`}
                     >
                       <Film className="h-3.5 w-3.5" />
-                      <span>Demo Blender + YOLO</span>
+                      <span>Demo Blender</span>
                     </button>
                     <button
                       onClick={() => {
                         setBlenderPlaying(false);
                         setStageView('vision');
                       }}
-                      className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-bold transition-all ${
+                      className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1.5 text-[11px] font-bold transition-all ${
                         stageView === 'vision'
                           ? 'bg-[#0899AA] text-white'
                           : 'bg-white/5 text-white/70 hover:text-white'
@@ -825,7 +825,7 @@ export const LitterWatchSection: React.FC<LitterWatchSectionProps> = ({
                         setBlenderPlaying(false);
                         setStageView('webcam');
                       }}
-                      className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-bold transition-all ${
+                      className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1.5 text-[11px] font-bold transition-all ${
                         stageView === 'webcam'
                           ? 'bg-emerald-600 text-white'
                           : 'bg-white/5 text-white/70 hover:text-white'
@@ -839,7 +839,7 @@ export const LitterWatchSection: React.FC<LitterWatchSectionProps> = ({
                         setBlenderPlaying(false);
                         setStageView('3d');
                       }}
-                      className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-bold transition-all ${
+                      className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1.5 text-[11px] font-bold transition-all ${
                         stageView === '3d'
                           ? 'bg-purple-600 text-white'
                           : 'bg-white/5 text-white/70 hover:text-white'
@@ -954,12 +954,12 @@ export const LitterWatchSection: React.FC<LitterWatchSectionProps> = ({
                         {/* Litter Box ROI Zone + Real YOLO BBox Overlay (hidden when viewing raw Ultralytics output) */}
                         {!(showRawYoloPred && currentBlenderFrame.yoloPredUrl) && (
                           <>
-                            {/* Blue Litter Box ROI */}
+                            {/* Blue Litter Box ROI (label at bottom-left so it never overlaps top bbox pill) */}
                             <div
                               style={{ left: '28%', top: '34%', width: '44%', height: '34%' }}
                               className="pointer-events-none absolute rounded-lg border-2 border-dashed border-[#17B9CC]/90 bg-[#17B9CC]/10"
                             >
-                              <span className="absolute -top-5 left-0 rounded bg-[#090C10]/90 px-1.5 py-0.5 font-mono text-[9px] font-bold text-[#5EEAD4]">
+                              <span className="absolute -bottom-5 left-0 whitespace-nowrap rounded bg-[#090C10]/90 px-1.5 py-0.5 font-mono text-[9px] font-bold text-[#5EEAD4]">
                                 ROI CAIXA
                               </span>
                             </div>
@@ -1458,8 +1458,8 @@ export const LitterWatchSection: React.FC<LitterWatchSectionProps> = ({
               {/* Multi-Cat Selector */}
               <div className="rounded-[24px] border border-white/12 bg-[#0E1520] p-5">
                 <div className="mb-3 flex items-center justify-between">
-                  <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-white/65">
-                    Multi-Gato • Re-ID Visual (DINOv2)
+                  <span className="whitespace-nowrap text-[11px] font-extrabold uppercase tracking-[0.14em] text-white/65">
+                    Multi-Gato • Re-ID DINOv2
                   </span>
                   <span className="rounded-full bg-[#17B9CC]/15 px-2.5 py-0.5 text-[10px] font-bold text-[#5EEAD4]">
                     {selectedCat.reidMatch}% match
@@ -1522,10 +1522,10 @@ export const LitterWatchSection: React.FC<LitterWatchSectionProps> = ({
                     </p>
                   </div>
                   <div className="rounded-2xl border border-white/8 bg-[#090C10]/80 p-3">
-                    <p className="text-[10px] font-bold uppercase tracking-wider text-white/55">
+                    <p className="whitespace-nowrap text-[10px] font-bold uppercase tracking-wider text-white/55">
                       Consumo IA
                     </p>
-                    <p className="mt-1 text-xl font-extrabold text-[#FFB878]">1,5 FPS</p>
+                    <p className="mt-1 whitespace-nowrap text-lg font-extrabold text-[#FFB878]">1,5 FPS</p>
                     <p className="text-[10px] text-emerald-400">100% Local</p>
                   </div>
                 </div>
@@ -1697,8 +1697,8 @@ export const LitterWatchSection: React.FC<LitterWatchSectionProps> = ({
                 </div>
 
                 {selectedBrand !== 'smartphone' && (
-                  <div className="flex items-center gap-2 rounded-2xl border border-white/15 bg-[#090C10] px-3.5 py-2">
-                    <span className="text-[11px] font-bold text-white/60">IP Local:</span>
+                  <div className="flex shrink-0 items-center gap-2 whitespace-nowrap rounded-2xl border border-white/15 bg-[#090C10] px-3.5 py-2">
+                    <span className="whitespace-nowrap text-[11px] font-bold text-white/60">IP Local:</span>
                     <input
                       type="text"
                       value={cameraIp}

@@ -7,6 +7,7 @@ import {
   Gamepad2,
   Hand,
   LayoutGrid,
+  PawPrint,
   Pin,
   RotateCcw,
   ShoppingBag,
@@ -261,9 +262,9 @@ export const QuantumUniverseIntro: React.FC<QuantumUniverseIntroProps> = ({
           </div>
 
           {/* Live Paw Points Counter */}
-          <div className="flex items-center gap-1.5 rounded-full border border-[#F98121]/45 bg-[#F98121]/15 px-3.5 py-2 text-xs font-extrabold text-[#FFB878] backdrop-blur-xl">
+          <div className="flex items-center gap-1.5 rounded-full border border-[#F98121]/55 bg-[#F98121]/20 px-3.5 py-2 text-xs font-extrabold text-[#FFD2A6] backdrop-blur-xl">
             <span>{pawPoints}</span>
-            <span>🐾</span>
+            <PawPrint className="h-3.5 w-3.5 text-[#F98121]" />
           </div>
 
           {/* Rubber Synth Audio Toggle */}
@@ -339,9 +340,9 @@ export const QuantumUniverseIntro: React.FC<QuantumUniverseIntroProps> = ({
             </p>
             <div className="mt-2 space-y-1.5 text-[11px]">
               {[
-                { done: quests.stretched, label: 'Estique o logo (+10 🐾)' },
-                { done: quests.highEnergy, label: 'Explosão 100% Nano (+50 🐾)' },
-                { done: quests.sculptBoing, label: 'Esculpir + BOING (+15 🐾)' },
+                { done: quests.stretched, label: 'Estique o logo (+10 Patas)' },
+                { done: quests.highEnergy, label: 'Explosão 100% Nano (+50 Patas)' },
+                { done: quests.sculptBoing, label: 'Esculpir + BOING (+15 Patas)' },
               ].map((q) => (
                 <div key={q.label} className="flex items-center gap-2">
                   <CheckCircle2
@@ -368,7 +369,7 @@ export const QuantumUniverseIntro: React.FC<QuantumUniverseIntroProps> = ({
             initial={{ opacity: 0, y: -12, scale: 0.94 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8 }}
-            className="pointer-events-none fixed left-1/2 top-20 z-40 -translate-x-1/2 rounded-full border border-[#F98121]/60 bg-[#090D16]/95 px-5 py-2 text-xs font-extrabold text-[#FFB878] shadow-[0_12px_36px_rgba(249,129,33,0.35)] backdrop-blur-xl"
+            className="pointer-events-none fixed left-1/2 top-16 z-40 -translate-x-1/2 rounded-full border border-[#F98121]/60 bg-[#090D16]/95 px-5 py-2 text-xs font-extrabold text-[#FFB878] shadow-[0_12px_36px_rgba(249,129,33,0.35)] backdrop-blur-xl"
           >
             {rewardToast}
           </motion.div>
@@ -388,7 +389,9 @@ export const QuantumUniverseIntro: React.FC<QuantumUniverseIntroProps> = ({
                 ? 'Clique e puxe qualquer parte do logo como borracha (estilo Mario 64) • Solte para o BOING!'
                 : sculptMode
                 ? 'Modo Escultura ativo: contorça vários pontos e aperte Super BOING!'
-                : `Borracha quântica ativa! (${stretchCount} interações) — Escolha um portal abaixo para mergulhar`}
+                : `Borracha quântica ativa! (${stretchCount} ${
+                    stretchCount === 1 ? 'interação' : 'interações'
+                  }) — Escolha um portal abaixo para mergulhar`}
             </span>
           </div>
 

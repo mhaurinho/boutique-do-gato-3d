@@ -178,10 +178,15 @@ export const CatCentralHub: React.FC<CatCentralHubProps> = ({
   onOpenUniverse,
 }) => {
   const [activeModule, setActiveModule] = useState<CentralModule>(initialModule);
+  const [gigiEmbeddedActive, setGigiEmbeddedActive] = useState(false);
 
   useEffect(() => {
     setActiveModule(initialModule);
   }, [initialModule]);
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [activeModule]);
   const [cats, setCats] = useState<CentralCat[]>(() => {
     try {
       const saved = localStorage.getItem('boutique-central-cats');
@@ -878,14 +883,47 @@ export const CatCentralHub: React.FC<CatCentralHubProps> = ({
                   </div>
                 </div>
 
-                <div className="relative h-[580px] w-full bg-[#060A0F]">
-                  <iframe
-                    ref={gigiIframeRef}
-                    src="https://mundo-da-gigi.vercel.app/"
-                    title="Mundo da Gigi 3D — Boutique do Gato"
-                    className="h-full w-full border-0"
-                    allow="autoplay; fullscreen"
-                  />
+                <div className="relative h-[640px] w-full bg-[#060A0F]">
+                  {gigiEmbeddedActive ? (
+                    <iframe
+                      ref={gigiIframeRef}
+                      src="https://mundo-da-gigi.vercel.app/"
+                      title="Mundo da Gigi 3D — Boutique do Gato"
+                      className="h-full w-full border-0"
+                      allow="autoplay; fullscreen"
+                    />
+                  ) : (
+                    <div className="flex h-full w-full flex-col items-center justify-center bg-[radial-gradient(circle_at_50%_40%,#17283D_0%,#070B12_78%)] px-6 text-center">
+                      <span className="inline-flex h-16 w-16 items-center justify-center rounded-3xl border border-[#F98121]/45 bg-[#F98121]/15 text-3xl shadow-[0_0_40px_rgba(249,129,33,0.3)]">
+                        🐾
+                      </span>
+                      <h3 className="mt-5 font-display text-2xl font-bold text-white sm:text-3xl">
+                        Mundo da Gigi 3D pronto para jogar!
+                      </h3>
+                      <p className="mt-2 max-w-md text-xs leading-relaxed text-white/75 sm:text-sm">
+                        Explore a Boutique do Gato em 3D com Gigi, Valentina e Dexter, complete as
+                        missões e sincronize suas Patas com a Central.
+                      </p>
+                      <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+                        <button
+                          onClick={() => setGigiEmbeddedActive(true)}
+                          className="inline-flex items-center gap-2 rounded-full bg-[#F98121] px-6 py-3 text-xs font-extrabold text-white shadow-[0_10px_28px_rgba(249,129,33,0.4)] hover:bg-[#FFA252]"
+                        >
+                          <Gamepad2 className="h-4 w-4" />
+                          <span>▶ Carregar Jogo Aqui na Central</span>
+                        </button>
+                        <a
+                          href="https://mundo-da-gigi.vercel.app/"
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-2 rounded-full border border-[#17B9CC]/50 bg-[#17B9CC]/15 px-5 py-3 text-xs font-extrabold text-[#5EEAD4] hover:bg-[#0899AA] hover:text-white"
+                        >
+                          <span>Abrir em Tela Cheia</span>
+                          <ExternalLink className="h-3.5 w-3.5" />
+                        </a>
+                      </div>
+                    </div>
+                  )}
                 </div>
               </div>
             </motion.div>
@@ -1143,18 +1181,18 @@ export const CatCentralHub: React.FC<CatCentralHubProps> = ({
               <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
                 {/* Embedded 3D Showroom Stage */}
                 <div className="overflow-hidden rounded-[28px] border border-white/12 bg-[#0D131D] lg:col-span-7">
-                  <div className="flex items-center justify-between border-b border-white/10 px-5 py-3.5">
-                    <div>
+                  <div className="flex items-center justify-between gap-3 border-b border-white/10 px-5 py-3.5">
+                    <div className="min-w-0">
                       <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#5EEAD4]">
                         Showroom 3D Integrado
                       </p>
-                      <h3 className="font-display text-lg font-bold text-white">
+                      <h3 className="truncate font-display text-lg font-bold text-white">
                         {active3DProduct.name}
                       </h3>
                     </div>
                     <button
                       onClick={() => onAddToCart(active3DProduct)}
-                      className="rounded-full bg-[#F98121] px-4 py-2 text-xs font-extrabold text-white hover:bg-[#FFA252]"
+                      className="shrink-0 whitespace-nowrap rounded-full bg-[#F98121] px-4 py-2 text-xs font-extrabold text-white hover:bg-[#FFA252]"
                     >
                       + Sacola (R$ {active3DProduct.price.toFixed(2).replace('.', ',')})
                     </button>
